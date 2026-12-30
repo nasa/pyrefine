@@ -1,4 +1,5 @@
 import os
+import numpy as np
 import pytest
 import f90nml
 
@@ -146,3 +147,9 @@ def test_modal_fun3d_nml_fields(modal: SimulationModalFlutterLfd):
         nml = f90nml.read(modal.fun3d_nml)
         modal._update_fun3d_nml_fields(istep, job_name, nml)
         assert not nml["flow_initialization"]["import_from"]
+
+
+def test_modal_downselect_nodes(modal: SimulationModalFlutterLfd):
+    nodes = np.array([[0.0, 0.0, 0.0], [0.1, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 0.2, 0.0], [3.0, 0.0, 0.0]])
+    np.testing.assert_array_equal(modal._downselect_nodes(nodes, radius=0.5), [0, 2, 4])
+    np.testing.assert_array_equal(modal._downselect_nodes(nodes, radius=0.01), [0, 1, 2, 3, 4])
