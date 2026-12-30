@@ -790,7 +790,7 @@ class SimulationModalFlutterLfd(SimulationFlutterLfd):
         toss = np.array([-1])
 
         for i in range(0, len(nodes)):
-            if np.in1d(i, toss)[0]*1 == 0:
+            if i not in toss:
                 keep = np.r_[keep, i]
                 toss = np.r_[toss, np.argwhere(np.sqrt(
                     (nodes[i, 0]-nodes[:, 0])**2 + (nodes[i, 1]-nodes[:, 1])**2 + (nodes[i, 2]-nodes[:, 2])**2
